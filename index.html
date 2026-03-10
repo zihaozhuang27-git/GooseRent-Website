@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GooseRent – Student Housing Near York University</title>
+  <meta name="description" content="Affordable student housing in York Village, steps from York University. Private and shared rooms from $800/month. Book a tour today." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-goose">🪿</span>
+        <span class="logo-text">GooseRent</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#tours">Video Tours</a>
+        <a href="#contact" class="btn btn-primary nav-cta">Inquire Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">📍 York Village · York University</div>
+      <h1 class="hero-title">Your Perfect<br /><span class="highlight">Student Home</span><br />Awaits You</h1>
+      <p class="hero-sub">Affordable, fully-furnished rooms in York Village — walking distance to York University. Private and shared options from <strong>$800/month</strong>.</p>
+      <div class="hero-actions">
+        <a href="#rooms" class="btn btn-primary btn-lg">Browse Rooms</a>
+        <a href="#tours" class="btn btn-outline btn-lg">Watch Video Tours</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Houses</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">27</span>
+          <span class="stat-label">Rooms</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">$800</span>
+          <span class="stat-label">Starting From</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="about section-pad" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="section-label">About GooseRent</p>
+          <h2 class="section-title">Student Housing<br />Done Right</h2>
+          <p>We operate three comfortable houses in York Village, just minutes from York University campus. Each property is thoughtfully designed for students — offering clean, safe, and affordable living spaces.</p>
+          <p>Whether you prefer a private master suite or a budget-friendly shared-bathroom room, we have options that fit your lifestyle and budget.</p>
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon">🏠</div>
+              <div>
+                <strong>3 Properties</strong>
+                <p>All located in York Village, minutes from campus</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🔒</div>
+              <div>
+                <strong>Safe &amp; Secure</strong>
+                <p>Secure buildings with responsible management</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🚌</div>
+              <div>
+                <strong>Transit Friendly</strong>
+                <p>Easy access to TTC and York Region Transit</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">📡</div>
+              <div>
+                <strong>All-Inclusive Options</strong>
+                <p>Utilities and WiFi available in select rooms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="about-image-area">
+          <div class="map-embed">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.342041826977!2d-79.50900048455636!3d43.77380737911748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2f3d79f8e8ab%3A0x9c9e63b64b9c1f85!2sYork%20University%2C%20Toronto%2C%20ON!5e0!3m2!1sen!2sca!4v1680000000000!5m2!1sen!2sca"
+              width="100%"
+              height="340"
+              style="border:0;border-radius:16px;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="York University Map">
+            </iframe>
+          </div>
+          <div class="map-caption">📍 York Village, Toronto, ON</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROOMS ===================== -->
+  <section class="rooms section-pad bg-light" id="rooms">
+    <div class="container">
+      <p class="section-label text-center">Available Rooms</p>
+      <h2 class="section-title text-center">Choose Your Room Type</h2>
+      <p class="section-sub text-center">All rooms come furnished with a bed, desk, and wardrobe. Three types to match every budget.</p>
+
+      <div class="rooms-grid">
+
+        <!-- Room Type 1: Master Room + Private Bath -->
+        <div class="room-card premium">
+          <div class="room-badge">Most Popular</div>
+          <div class="room-icon">🛏️</div>
+          <h3 class="room-type">Master Room</h3>
+          <p class="room-bath">🚿 Private Ensuite Bathroom</p>
+          <p class="room-desc">Spacious master bedroom with your own private ensuite bathroom. Enjoy maximum privacy and comfort — ideal for students who value their personal space.</p>
+          <ul class="room-perks">
+            <li>✔ Largest room size</li>
+            <li>✔ Private ensuite bathroom</li>
+            <li>✔ Furnished (bed, desk, wardrobe)</li>
+            <li>✔ Natural lighting</li>
+          </ul>
+          <div class="room-price">
+            <span class="price-from">From</span>
+            <span class="price-amount">$1,100</span>
+            <span class="price-unit">/month</span>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-full">Inquire About This Room</a>
+        </div>
+
+        <!-- Room Type 2: Partitioned Room + Private Bath -->
+        <div class="room-card">
+          <div class="room-icon">🚪</div>
+          <h3 class="room-type">Private Bath Room</h3>
+          <p class="room-bath">🚿 Private Bathroom</p>
+          <p class="room-desc">A partitioned private room with your own dedicated bathroom. Great value for students who want privacy without the master room price tag.</p>
+          <ul class="room-perks">
+            <li>✔ Private partitioned room</li>
+            <li>✔ Dedicated private bathroom</li>
+            <li>✔ Furnished (bed, desk, wardrobe)</li>
+            <li>✔ Quiet environment</li>
+          </ul>
+          <div class="room-price">
+            <span class="price-from">From</span>
+            <span class="price-amount">$950</span>
+            <span class="price-unit">/month</span>
+          </div>
+          <a href="#contact" class="btn btn-secondary btn-full">Inquire About This Room</a>
+        </div>
+
+        <!-- Room Type 3: Partitioned Room + Shared Bath -->
+        <div class="room-card">
+          <div class="room-icon">🏷️</div>
+          <h3 class="room-type">Shared Bath Room</h3>
+          <p class="room-bath">🛁 Shared Bathroom</p>
+          <p class="room-desc">An affordable partitioned room with shared bathroom facilities. The most budget-friendly option — perfect for students focused on keeping costs low.</p>
+          <ul class="room-perks">
+            <li>✔ Private partitioned room</li>
+            <li>✔ Shared bathroom</li>
+            <li>✔ Furnished (bed, desk, wardrobe)</li>
+            <li>✔ Best value option</li>
+          </ul>
+          <div class="room-price">
+            <span class="price-from">From</span>
+            <span class="price-amount">$800</span>
+            <span class="price-unit">/month</span>
+          </div>
+          <a href="#contact" class="btn btn-secondary btn-full">Inquire About This Room</a>
+        </div>
+      </div>
+
+      <div class="price-note">
+        <p>💡 Prices vary by house and specific room. Contact us for current availability and exact pricing. All prices in CAD.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEO TOURS ===================== -->
+  <section class="tours section-pad" id="tours">
+    <div class="container">
+      <p class="section-label text-center">Take a Look Inside</p>
+      <h2 class="section-title text-center">Video Walk-Through Tours</h2>
+      <p class="section-sub text-center">Watch our room tours before you visit — see exactly what you're getting before making a decision.</p>
+
+      <div class="videos-grid" id="videosGrid">
+
+        <!-- Video Card 1 -->
+        <div class="video-card">
+          <div class="video-thumb" data-video-url="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_1">
+            <div class="video-play-btn">▶</div>
+            <div class="video-placeholder-label">House 1 – Master Room Tour</div>
+          </div>
+          <div class="video-info">
+            <h4>House 1 · Master Room</h4>
+            <p>York Village · Private Ensuite</p>
+            <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_1" target="_blank" rel="noopener" class="video-link">Watch on YouTube →</a>
+          </div>
+        </div>
+
+        <!-- Video Card 2 -->
+        <div class="video-card">
+          <div class="video-thumb" data-video-url="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_2">
+            <div class="video-play-btn">▶</div>
+            <div class="video-placeholder-label">House 2 – Room Tour</div>
+          </div>
+          <div class="video-info">
+            <h4>House 2 · Private Bath Room</h4>
+            <p>York Village · Private Bathroom</p>
+            <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_2" target="_blank" rel="noopener" class="video-link">Watch on YouTube →</a>
+          </div>
+        </div>
+
+        <!-- Video Card 3 -->
+        <div class="video-card">
+          <div class="video-thumb" data-video-url="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_3">
+            <div class="video-play-btn">▶</div>
+            <div class="video-placeholder-label">House 3 – Room Tour</div>
+          </div>
+          <div class="video-info">
+            <h4>House 3 · Shared Bath Room</h4>
+            <p>York Village · Best Value</p>
+            <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_3" target="_blank" rel="noopener" class="video-link">Watch on YouTube →</a>
+          </div>
+        </div>
+
+        <!-- Add more video cards as needed -->
+
+      </div>
+
+      <div class="youtube-cta">
+        <p>More tours available on our YouTube channel:</p>
+        <a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener" class="btn btn-outline">
+          ▶ View All Videos on YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT FORM ===================== -->
+  <section class="contact section-pad bg-light" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="section-title">Interested in a Room?</h2>
+          <p>Fill in the form and we'll get back to you as soon as possible to discuss availability, pricing, and schedule a viewing.</p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <strong>Location</strong>
+                <p>York Village, Toronto, ON<br />Near York University</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📅</div>
+              <div>
+                <strong>Viewings</strong>
+                <p>By appointment — contact us to schedule</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">⚡</div>
+              <div>
+                <strong>Response Time</strong>
+                <p>We aim to reply within 24 hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone / WeChat</label>
+                <input type="text" id="phone" name="phone" placeholder="Phone or WeChat ID" />
+              </div>
+              <div class="form-group">
+                <label for="movein">Expected Move-in Date</label>
+                <input type="month" id="movein" name="movein" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="roomtype">Room Type Interested In</label>
+                <select id="roomtype" name="roomtype">
+                  <option value="">-- Select a room type --</option>
+                  <option value="master-private-bath">Master Room (Private Ensuite) – from $1,100</option>
+                  <option value="partition-private-bath">Partitioned Room (Private Bath) – from $950</option>
+                  <option value="partition-shared-bath">Partitioned Room (Shared Bath) – from $800</option>
+                  <option value="any">No Preference / Show Me All Options</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="budget">Monthly Budget (CAD)</label>
+                <select id="budget" name="budget">
+                  <option value="">-- Select budget range --</option>
+                  <option value="800-900">$800 – $900</option>
+                  <option value="900-1000">$900 – $1,000</option>
+                  <option value="1000-1100">$1,000 – $1,100</option>
+                  <option value="1100-1300">$1,100 – $1,300</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">Additional Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Any questions or specific requirements? (e.g. lease length, move-in flexibility, etc.)"></textarea>
+            </div>
+
+            <!-- Spam honeypot hidden field -->
+            <input type="text" name="_gotcha" style="display:none" />
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">
+              Send Inquiry
+            </button>
+            <p class="form-note">* Required fields. We respect your privacy and will never share your information.</p>
+          </form>
+
+          <!-- Success message (hidden by default) -->
+          <div class="form-success" id="formSuccess" style="display:none">
+            <div class="success-icon">✅</div>
+            <h3>Thank you for your inquiry!</h3>
+            <p>We've received your message and will contact you within 24 hours to discuss available rooms and schedule a viewing.</p>
+            <a href="#rooms" class="btn btn-outline">Browse Rooms Again</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-goose">🪿</span>
+        <span class="logo-text">GooseRent</span>
+        <p>Affordable student housing near York University.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#tours">Video Tours</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 GooseRent. All rights reserved. · York Village, Toronto, ON, Canada</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
