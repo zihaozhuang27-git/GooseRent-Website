@@ -1,194 +1,232 @@
 /* ============================================================
-   GooseRent – Main JavaScript
+   GooseRent — Enhanced JavaScript
    ============================================================ */
 
-/* ---------- Navbar: scroll shadow + sticky ---------- */
-(function initNavbar() {
-  const navbar = document.getElementById('navbar');
-  if (!navbar) return;
+/* ---------- Cursor Glow (follows mouse) ---------- */
+(function initCursorGlow() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow || window.innerWidth < 768) return;
 
-  function updateNavbar() {
-    if (window.scrollY > 20) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
+  let mouseX = 0, mouseY = 0;
+  let currentX = 0, currentY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY + window.scrollY;
+  });
+
+  function animate() {
+    currentX += (mouseX - currentX) * 0.08;
+    currentY += (mouseY - currentY) * 0.08;
+    glow.style.transform = `translate(${currentX - 300}px, ${currentY - 300}px)`;
+    requestAnimationFrame(animate);
   }
+  animate();
+})();
 
-  window.addEventListener('scroll', updateNavbar, { passive: true });
-  updateNavbar();
+
+/* ---------- Navbar: scroll state ---------- */
+(function initNavbar() {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+
+  const check = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', check, { passive: true });
+  check();
 })();
 
 
 /* ---------- Mobile hamburger menu ---------- */
-(function initHamburger() {
-  const hamburger = document.getElementById('hamburger');
-  const navLinks  = document.getElementById('navLinks');
-  if (!hamburger || !navLinks) return;
+(function initBurger() {
+  const burger   = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  if (!burger || !navLinks) return;
 
-  hamburger.addEventListener('click', () => {
+  burger.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('open');
-    hamburger.classList.toggle('open', isOpen);
-    hamburger.setAttribute('aria-expanded', isOpen);
+    burger.classList.toggle('open', isOpen);
   });
 
-  // Close menu when a nav link is clicked
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('open');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
+      burger.classList.remove('open');
     });
   });
 
-  // Close menu on outside click
   document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+    if (!burger.contains(e.target) && !navLinks.contains(e.target)) {
       navLinks.classList.remove('open');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
+      burger.classList.remove('open');
     }
   });
 })();
 
 
-/* ---------- Contact Form Submission ---------- */
-(function initContactForm() {
-  const form       = document.getElementById('contactForm');
-  const successMsg = document.getElementById('formSuccess');
-  const submitBtn  = document.getElementById('submitBtn');
-  if (!form) return;
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    // Honeypot check
-    const honeypot = form.querySelector('input[name="_gotcha"]');
-    if (honeypot && honeypot.value) return;
-
-    // Disable button while submitting
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
-
-    try {
-      const formData = new FormData(form);
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: formData,
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (response.ok) {
-        // Show success message
-        form.style.display = 'none';
-        successMsg.style.display = 'block';
-
-        // Scroll success message into view
-        successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } else {
-        const data = await response.json();
-        const errMsg = data.errors
-          ? data.errors.map(err => err.message).join(', ')
-          : 'Something went wrong. Please try again or contact us directly.';
-        showFormError(errMsg);
-        resetBtn();
-      }
-    } catch (err) {
-      showFormError('Network error. Please check your connection and try again.');
-      resetBtn();
-    }
-
-    function resetBtn() {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Inquiry';
-    }
-  });
-
-  function showFormError(message) {
-    let errEl = form.querySelector('.form-error');
-    if (!errEl) {
-      errEl = document.createElement('p');
-      errEl.className = 'form-error';
-      errEl.style.cssText = 'color:#DC2626;font-size:.875rem;margin-top:8px;text-align:center;';
-      submitBtn.insertAdjacentElement('afterend', errEl);
-    }
-    errEl.textContent = message;
-  }
-})();
-
-
-/* ---------- Video Cards: open YouTube on thumb click ---------- */
-(function initVideoThumbs() {
-  const thumbs = document.querySelectorAll('.video-thumb[data-video-url]');
-
-  thumbs.forEach(thumb => {
-    thumb.addEventListener('click', () => {
-      const url = thumb.dataset.videoUrl;
-      if (url && !url.includes('YOUR_VIDEO_ID')) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
-    });
-  });
-})();
-
-
-/* ---------- Smooth scroll for anchor links (fallback for older browsers) ---------- */
+/* ---------- Smooth scroll for anchor links ---------- */
 (function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href');
-      if (targetId === '#') return;
-      const target = document.querySelector(targetId);
+      const id = anchor.getAttribute('href');
+      if (id === '#') return;
+      const target = document.querySelector(id);
       if (!target) return;
-
       e.preventDefault();
-      const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 70;
-      const top  = target.getBoundingClientRect().top + window.scrollY - navH;
+      const navH = 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - navH;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });
 })();
 
 
-/* ---------- Scroll-in animation (fade up) ---------- */
+/* ---------- Scroll-triggered animations ---------- */
 (function initScrollAnimations() {
-  if (!('IntersectionObserver' in window)) return;
-
-  const style = document.createElement('style');
-  style.textContent = `
-    .anim-fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .anim-fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  `;
-  document.head.appendChild(style);
-
-  // Apply animation class to key elements
-  const targets = document.querySelectorAll(
-    '.room-card, .video-card, .feature-item, .contact-item, .about-text p'
-  );
-
-  targets.forEach((el, i) => {
-    el.classList.add('anim-fade-up');
-    el.style.transitionDelay = `${(i % 4) * 80}ms`;
-  });
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('[data-animate]').forEach(el => el.classList.add('visible'));
+    return;
+  }
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        const delay = parseInt(entry.target.dataset.delay || 0, 10);
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
   );
 
-  targets.forEach(el => observer.observe(el));
+  document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+})();
+
+
+/* ---------- Animated stat counter ---------- */
+(function initCounters() {
+  const counters = document.querySelectorAll('.hero__stat-num[data-count]');
+  if (!counters.length) return;
+
+  function animateCounter(el) {
+    const target  = parseInt(el.dataset.count, 10);
+    const prefix  = el.dataset.prefix || '';
+    const duration = 1800;
+    const start   = performance.now();
+
+    function step(now) {
+      const elapsed  = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = prefix + current.toLocaleString();
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    counters.forEach(animateCounter);
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      animateCounter(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(el => observer.observe(el));
+})();
+
+
+/* ---------- Contact form submission ---------- */
+(function initContactForm() {
+  const form       = document.getElementById('contactForm');
+  const successEl  = document.getElementById('formSuccess');
+  const submitBtn  = document.getElementById('submitBtn');
+  if (!form) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Honeypot
+    const hp = form.querySelector('input[name="_gotcha"]');
+    if (hp && hp.value) return;
+
+    submitBtn.disabled = true;
+    const originalHTML = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span>Sending…</span>';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        form.style.display = 'none';
+        successEl.classList.add('active');
+        successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        const data = await response.json().catch(() => null);
+        const msg = data?.errors
+          ? data.errors.map(err => err.message).join(', ')
+          : 'Something went wrong. Please try again.';
+        showError(msg);
+        resetBtn();
+      }
+    } catch {
+      showError('Network error. Please check your connection.');
+      resetBtn();
+    }
+
+    function resetBtn() {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalHTML;
+    }
+  });
+
+  function showError(message) {
+    let errEl = form.querySelector('.form-error');
+    if (!errEl) {
+      errEl = document.createElement('p');
+      errEl.className = 'form-error';
+      errEl.style.cssText = 'color:#FF6B6B;font-size:.85rem;text-align:center;margin-top:8px;';
+      submitBtn.insertAdjacentElement('afterend', errEl);
+    }
+    errEl.textContent = message;
+    setTimeout(() => { if (errEl.parentNode) errEl.remove(); }, 5000);
+  }
+})();
+
+
+/* ---------- Tilt effect on room cards (desktop only) ---------- */
+(function initCardTilt() {
+  if (window.innerWidth < 1024) return;
+
+  const cards = document.querySelectorAll('.room-card');
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -4;
+      const rotateY = ((x - centerX) / centerX) * 4;
+      card.style.transform = `translateY(-8px) perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+      setTimeout(() => { card.style.transition = ''; }, 500);
+    });
+  });
 })();

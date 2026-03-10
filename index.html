@@ -3,386 +3,443 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GooseRent – Student Housing Near York University</title>
-  <meta name="description" content="Affordable student housing in York Village, steps from York University. Private and shared rooms from $800/month. Book a tour today." />
+  <title>GooseRent – Premium Student Housing · York University</title>
+  <meta name="description" content="Premium student housing in York Village, steps from York University. Rooms from $800/month." />
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <!-- ===================== NAVBAR ===================== -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="logo">
-        <span class="logo-goose">🪿</span>
-        <span class="logo-text">GooseRent</span>
+  <!-- ============ CURSOR GLOW ============ -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <div class="nav__logo-icon">G</div>
+        <span>GooseRent</span>
       </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
-        <a href="#rooms">Rooms</a>
-        <a href="#tours">Video Tours</a>
-        <a href="#contact" class="btn btn-primary nav-cta">Inquire Now</a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#about" class="nav__link">About</a>
+        <a href="#rooms" class="nav__link">Rooms</a>
+        <a href="#tours" class="nav__link">Tours</a>
+        <a href="#contact" class="nav__link cta">Get In Touch</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- ===================== HERO ===================== -->
+  <!-- ============ HERO ============ -->
   <section class="hero" id="home">
-    <div class="hero-bg"></div>
-    <div class="container hero-content">
-      <div class="hero-badge">📍 York Village · York University</div>
-      <h1 class="hero-title">Your Perfect<br /><span class="highlight">Student Home</span><br />Awaits You</h1>
-      <p class="hero-sub">Affordable, fully-furnished rooms in York Village — walking distance to York University. Private and shared options from <strong>$800/month</strong>.</p>
-      <div class="hero-actions">
-        <a href="#rooms" class="btn btn-primary btn-lg">Browse Rooms</a>
-        <a href="#tours" class="btn btn-outline btn-lg">Watch Video Tours</a>
+    <!-- Animated grid background -->
+    <div class="hero__grid-bg"></div>
+    <!-- Floating orbs -->
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+
+    <div class="hero__content">
+      <div class="hero__tag" data-animate="fade-up">
+        <span class="hero__tag-dot"></span>
+        Accepting Applications for 2025–2026
       </div>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-num">3</span>
-          <span class="stat-label">Houses</span>
+      <h1 class="hero__title" data-animate="fade-up" data-delay="100">
+        Live Steps<br/>From <span class="gradient-text">York&nbsp;University</span>
+      </h1>
+      <p class="hero__desc" data-animate="fade-up" data-delay="200">
+        Premium furnished rooms in York Village — private & shared options from <strong>$800/mo</strong>. Safe, modern, and built for student life.
+      </p>
+      <div class="hero__actions" data-animate="fade-up" data-delay="300">
+        <a href="#rooms" class="btn btn--glow">
+          <span>Explore Rooms</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#tours" class="btn btn--glass">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <span>Watch Tour</span>
+        </a>
+      </div>
+
+      <!-- Stats ticker -->
+      <div class="hero__stats" data-animate="fade-up" data-delay="400">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="3">0</span>
+          <span class="hero__stat-label">Houses</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">27</span>
-          <span class="stat-label">Rooms</span>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="27">0</span>
+          <span class="hero__stat-label">Rooms</span>
         </div>
-        <div class="stat-divider"></div>
-        <div class="stat">
-          <span class="stat-num">$800</span>
-          <span class="stat-label">Starting From</span>
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-prefix="$" data-count="800">0</span>
+          <span class="hero__stat-label">From / mo</span>
         </div>
       </div>
     </div>
-    <div class="hero-scroll-hint">
-      <span>Scroll to explore</span>
-      <div class="scroll-arrow">↓</div>
+
+    <!-- Scroll indicator -->
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
     </div>
   </section>
 
-  <!-- ===================== ABOUT ===================== -->
-  <section class="about section-pad" id="about">
+  <!-- ============ ABOUT ============ -->
+  <section class="about section" id="about">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="section-label">About GooseRent</p>
-          <h2 class="section-title">Student Housing<br />Done Right</h2>
-          <p>We operate three comfortable houses in York Village, just minutes from York University campus. Each property is thoughtfully designed for students — offering clean, safe, and affordable living spaces.</p>
-          <p>Whether you prefer a private master suite or a budget-friendly shared-bathroom room, we have options that fit your lifestyle and budget.</p>
-          <div class="about-features">
-            <div class="feature-item">
-              <div class="feature-icon">🏠</div>
-              <div>
-                <strong>3 Properties</strong>
-                <p>All located in York Village, minutes from campus</p>
+      <div class="about__grid">
+        <div class="about__left">
+          <span class="label" data-animate="fade-up">About Us</span>
+          <h2 class="heading-2" data-animate="fade-up" data-delay="80">
+            Student Housing,<br/><span class="gradient-text">Reimagined.</span>
+          </h2>
+          <p class="about__text" data-animate="fade-up" data-delay="160">
+            We manage three modern houses in York Village, each thoughtfully designed for student life. Walking distance to York University — with clean, secure, and affordable rooms for every budget.
+          </p>
+
+          <div class="about__cards">
+            <div class="glass-card about__card" data-animate="fade-up" data-delay="200">
+              <div class="about__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
               </div>
+              <h4>3 Properties</h4>
+              <p>All in York Village, minutes to campus</p>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">🔒</div>
-              <div>
-                <strong>Safe &amp; Secure</strong>
-                <p>Secure buildings with responsible management</p>
+            <div class="glass-card about__card" data-animate="fade-up" data-delay="260">
+              <div class="about__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
               </div>
+              <h4>Safe & Secure</h4>
+              <p>Managed with care and responsibility</p>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">🚌</div>
-              <div>
-                <strong>Transit Friendly</strong>
-                <p>Easy access to TTC and York Region Transit</p>
+            <div class="glass-card about__card" data-animate="fade-up" data-delay="320">
+              <div class="about__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
               </div>
+              <h4>All-Inclusive</h4>
+              <p>WiFi & utilities in select rooms</p>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">📡</div>
-              <div>
-                <strong>All-Inclusive Options</strong>
-                <p>Utilities and WiFi available in select rooms</p>
+            <div class="glass-card about__card" data-animate="fade-up" data-delay="380">
+              <div class="about__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
+              <h4>Transit Ready</h4>
+              <p>TTC & YRT at your doorstep</p>
             </div>
           </div>
         </div>
-        <div class="about-image-area">
-          <div class="map-embed">
+
+        <div class="about__right" data-animate="fade-up" data-delay="200">
+          <div class="about__map-wrap">
+            <div class="about__map-glow"></div>
             <iframe
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2878.342041826977!2d-79.50900048455636!3d43.77380737911748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2f3d79f8e8ab%3A0x9c9e63b64b9c1f85!2sYork%20University%2C%20Toronto%2C%20ON!5e0!3m2!1sen!2sca!4v1680000000000!5m2!1sen!2sca"
-              width="100%"
-              height="340"
-              style="border:0;border-radius:16px;"
-              allowfullscreen=""
-              loading="lazy"
+              width="100%" height="100%"
+              style="border:0;border-radius:20px;"
+              allowfullscreen loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               title="York University Map">
             </iframe>
           </div>
-          <div class="map-caption">📍 York Village, Toronto, ON</div>
+          <p class="about__map-label">York Village, Toronto, ON</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== ROOMS ===================== -->
-  <section class="rooms section-pad bg-light" id="rooms">
+  <!-- ============ ROOMS ============ -->
+  <section class="rooms section" id="rooms">
     <div class="container">
-      <p class="section-label text-center">Available Rooms</p>
-      <h2 class="section-title text-center">Choose Your Room Type</h2>
-      <p class="section-sub text-center">All rooms come furnished with a bed, desk, and wardrobe. Three types to match every budget.</p>
-
-      <div class="rooms-grid">
-
-        <!-- Room Type 1: Master Room + Private Bath -->
-        <div class="room-card premium">
-          <div class="room-badge">Most Popular</div>
-          <div class="room-icon">🛏️</div>
-          <h3 class="room-type">Master Room</h3>
-          <p class="room-bath">🚿 Private Ensuite Bathroom</p>
-          <p class="room-desc">Spacious master bedroom with your own private ensuite bathroom. Enjoy maximum privacy and comfort — ideal for students who value their personal space.</p>
-          <ul class="room-perks">
-            <li>✔ Largest room size</li>
-            <li>✔ Private ensuite bathroom</li>
-            <li>✔ Furnished (bed, desk, wardrobe)</li>
-            <li>✔ Natural lighting</li>
-          </ul>
-          <div class="room-price">
-            <span class="price-from">From</span>
-            <span class="price-amount">$1,100</span>
-            <span class="price-unit">/month</span>
-          </div>
-          <a href="#contact" class="btn btn-primary btn-full">Inquire About This Room</a>
-        </div>
-
-        <!-- Room Type 2: Partitioned Room + Private Bath -->
-        <div class="room-card">
-          <div class="room-icon">🚪</div>
-          <h3 class="room-type">Private Bath Room</h3>
-          <p class="room-bath">🚿 Private Bathroom</p>
-          <p class="room-desc">A partitioned private room with your own dedicated bathroom. Great value for students who want privacy without the master room price tag.</p>
-          <ul class="room-perks">
-            <li>✔ Private partitioned room</li>
-            <li>✔ Dedicated private bathroom</li>
-            <li>✔ Furnished (bed, desk, wardrobe)</li>
-            <li>✔ Quiet environment</li>
-          </ul>
-          <div class="room-price">
-            <span class="price-from">From</span>
-            <span class="price-amount">$950</span>
-            <span class="price-unit">/month</span>
-          </div>
-          <a href="#contact" class="btn btn-secondary btn-full">Inquire About This Room</a>
-        </div>
-
-        <!-- Room Type 3: Partitioned Room + Shared Bath -->
-        <div class="room-card">
-          <div class="room-icon">🏷️</div>
-          <h3 class="room-type">Shared Bath Room</h3>
-          <p class="room-bath">🛁 Shared Bathroom</p>
-          <p class="room-desc">An affordable partitioned room with shared bathroom facilities. The most budget-friendly option — perfect for students focused on keeping costs low.</p>
-          <ul class="room-perks">
-            <li>✔ Private partitioned room</li>
-            <li>✔ Shared bathroom</li>
-            <li>✔ Furnished (bed, desk, wardrobe)</li>
-            <li>✔ Best value option</li>
-          </ul>
-          <div class="room-price">
-            <span class="price-from">From</span>
-            <span class="price-amount">$800</span>
-            <span class="price-unit">/month</span>
-          </div>
-          <a href="#contact" class="btn btn-secondary btn-full">Inquire About This Room</a>
-        </div>
+      <div class="section-header" data-animate="fade-up">
+        <span class="label">Available Rooms</span>
+        <h2 class="heading-2">Pick Your <span class="gradient-text">Perfect Room</span></h2>
+        <p class="section-sub">Three types of furnished rooms — from budget-friendly to premium private suites.</p>
       </div>
 
-      <div class="price-note">
-        <p>💡 Prices vary by house and specific room. Contact us for current availability and exact pricing. All prices in CAD.</p>
+      <div class="rooms__grid">
+
+        <!-- ROOM 1 -->
+        <div class="room-card" data-animate="fade-up" data-delay="0">
+          <div class="room-card__glow"></div>
+          <div class="room-card__inner">
+            <div class="room-card__header">
+              <span class="room-card__type-tag">Best Value</span>
+              <div class="room-card__icon-wrap">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+              </div>
+            </div>
+            <h3 class="room-card__name">Shared Bath Room</h3>
+            <p class="room-card__bath">Shared Bathroom</p>
+            <p class="room-card__desc">An affordable partitioned room with shared bathroom — the most budget-friendly option for students focused on keeping costs low.</p>
+            <ul class="room-card__features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Private partitioned room</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Shared bathroom</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Fully furnished</li>
+            </ul>
+            <div class="room-card__price">
+              <span class="room-card__price-from">from</span>
+              <span class="room-card__price-amount">$800</span>
+              <span class="room-card__price-unit">/mo</span>
+            </div>
+            <a href="#contact" class="btn btn--outline btn--block">Inquire Now</a>
+          </div>
+        </div>
+
+        <!-- ROOM 2 — FEATURED -->
+        <div class="room-card room-card--featured" data-animate="fade-up" data-delay="120">
+          <div class="room-card__glow room-card__glow--featured"></div>
+          <div class="room-card__badge">Most Popular</div>
+          <div class="room-card__inner">
+            <div class="room-card__header">
+              <span class="room-card__type-tag room-card__type-tag--primary">Premium</span>
+              <div class="room-card__icon-wrap room-card__icon-wrap--primary">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+            </div>
+            <h3 class="room-card__name">Master Room</h3>
+            <p class="room-card__bath room-card__bath--primary">Private Ensuite Bathroom</p>
+            <p class="room-card__desc">Spacious master bedroom with your own private ensuite. Maximum privacy and comfort — ideal for students who value personal space.</p>
+            <ul class="room-card__features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Largest room size</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Private ensuite bathroom</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Fully furnished</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Natural lighting</li>
+            </ul>
+            <div class="room-card__price">
+              <span class="room-card__price-from">from</span>
+              <span class="room-card__price-amount">$1,100</span>
+              <span class="room-card__price-unit">/mo</span>
+            </div>
+            <a href="#contact" class="btn btn--glow btn--block">Inquire Now</a>
+          </div>
+        </div>
+
+        <!-- ROOM 3 -->
+        <div class="room-card" data-animate="fade-up" data-delay="240">
+          <div class="room-card__glow"></div>
+          <div class="room-card__inner">
+            <div class="room-card__header">
+              <span class="room-card__type-tag">Great Value</span>
+              <div class="room-card__icon-wrap">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+            </div>
+            <h3 class="room-card__name">Private Bath Room</h3>
+            <p class="room-card__bath">Private Bathroom</p>
+            <p class="room-card__desc">A partitioned room with your own dedicated bathroom. Great value for students who want privacy without the master room price tag.</p>
+            <ul class="room-card__features">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Private partitioned room</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Dedicated private bathroom</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Fully furnished</li>
+            </ul>
+            <div class="room-card__price">
+              <span class="room-card__price-from">from</span>
+              <span class="room-card__price-amount">$950</span>
+              <span class="room-card__price-unit">/mo</span>
+            </div>
+            <a href="#contact" class="btn btn--outline btn--block">Inquire Now</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="rooms__note glass-card" data-animate="fade-up">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p>Prices vary by house and specific room. Contact us for current availability. All prices in CAD.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===================== VIDEO TOURS ===================== -->
-  <section class="tours section-pad" id="tours">
+  <!-- ============ VIDEO TOURS ============ -->
+  <section class="tours section" id="tours">
     <div class="container">
-      <p class="section-label text-center">Take a Look Inside</p>
-      <h2 class="section-title text-center">Video Walk-Through Tours</h2>
-      <p class="section-sub text-center">Watch our room tours before you visit — see exactly what you're getting before making a decision.</p>
+      <div class="section-header" data-animate="fade-up">
+        <span class="label">Virtual Tours</span>
+        <h2 class="heading-2">See Before You <span class="gradient-text">Move In</span></h2>
+        <p class="section-sub">Take a virtual walk-through of our properties. Click to watch the full tour on YouTube.</p>
+      </div>
 
-      <div class="videos-grid" id="videosGrid">
+      <div class="tours__grid">
 
-        <!-- Video Card 1 -->
-        <div class="video-card">
-          <div class="video-thumb" data-video-url="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_1">
-            <div class="video-play-btn">▶</div>
-            <div class="video-placeholder-label">House 1 – Master Room Tour</div>
+        <a class="tour-card" href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_1" target="_blank" rel="noopener" data-animate="fade-up" data-delay="0">
+          <div class="tour-card__visual">
+            <div class="tour-card__gradient"></div>
+            <div class="tour-card__play">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="tour-card__duration">House 1</span>
           </div>
-          <div class="video-info">
-            <h4>House 1 · Master Room</h4>
+          <div class="tour-card__info">
+            <h4>Master Room Walk-Through</h4>
             <p>York Village · Private Ensuite</p>
-            <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_1" target="_blank" rel="noopener" class="video-link">Watch on YouTube →</a>
           </div>
-        </div>
+        </a>
 
-        <!-- Video Card 2 -->
-        <div class="video-card">
-          <div class="video-thumb" data-video-url="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_2">
-            <div class="video-play-btn">▶</div>
-            <div class="video-placeholder-label">House 2 – Room Tour</div>
+        <a class="tour-card" href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_2" target="_blank" rel="noopener" data-animate="fade-up" data-delay="120">
+          <div class="tour-card__visual">
+            <div class="tour-card__gradient tour-card__gradient--2"></div>
+            <div class="tour-card__play">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="tour-card__duration">House 2</span>
           </div>
-          <div class="video-info">
-            <h4>House 2 · Private Bath Room</h4>
-            <p>York Village · Private Bathroom</p>
-            <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_2" target="_blank" rel="noopener" class="video-link">Watch on YouTube →</a>
+          <div class="tour-card__info">
+            <h4>Private Bath Room Tour</h4>
+            <p>York Village · Dedicated Bathroom</p>
           </div>
-        </div>
+        </a>
 
-        <!-- Video Card 3 -->
-        <div class="video-card">
-          <div class="video-thumb" data-video-url="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_3">
-            <div class="video-play-btn">▶</div>
-            <div class="video-placeholder-label">House 3 – Room Tour</div>
+        <a class="tour-card" href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_3" target="_blank" rel="noopener" data-animate="fade-up" data-delay="240">
+          <div class="tour-card__visual">
+            <div class="tour-card__gradient tour-card__gradient--3"></div>
+            <div class="tour-card__play">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="tour-card__duration">House 3</span>
           </div>
-          <div class="video-info">
-            <h4>House 3 · Shared Bath Room</h4>
+          <div class="tour-card__info">
+            <h4>Shared Bath Room Tour</h4>
             <p>York Village · Best Value</p>
-            <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID_3" target="_blank" rel="noopener" class="video-link">Watch on YouTube →</a>
           </div>
-        </div>
-
-        <!-- Add more video cards as needed -->
+        </a>
 
       </div>
 
-      <div class="youtube-cta">
-        <p>More tours available on our YouTube channel:</p>
-        <a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener" class="btn btn-outline">
-          ▶ View All Videos on YouTube
+      <div class="tours__yt" data-animate="fade-up">
+        <a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener" class="btn btn--glass">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s-3.3-7-11-7S1 12 1 12s3.3 7 11 7 11-7 11-7zM12 17a5 5 0 110-10 5 5 0 010 10zm0-8a3 3 0 100 6 3 3 0 000-6z"/></svg>
+          <span>More Tours on YouTube</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CONTACT FORM ===================== -->
-  <section class="contact section-pad bg-light" id="contact">
+  <!-- ============ CONTACT ============ -->
+  <section class="contact section" id="contact">
     <div class="container">
-      <div class="contact-grid">
-        <div class="contact-info">
-          <p class="section-label">Get In Touch</p>
-          <h2 class="section-title">Interested in a Room?</h2>
-          <p>Fill in the form and we'll get back to you as soon as possible to discuss availability, pricing, and schedule a viewing.</p>
+      <div class="contact__grid">
+        <div class="contact__left">
+          <span class="label" data-animate="fade-up">Contact</span>
+          <h2 class="heading-2" data-animate="fade-up" data-delay="80">
+            Ready to<br/><span class="gradient-text">Move In?</span>
+          </h2>
+          <p class="contact__desc" data-animate="fade-up" data-delay="160">Fill out the form and we'll get back to you within 24 hours to discuss availability and schedule a viewing.</p>
 
-          <div class="contact-details">
-            <div class="contact-item">
-              <div class="contact-icon">📍</div>
+          <div class="contact__info-list">
+            <div class="glass-card contact__info-item" data-animate="fade-up" data-delay="200">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
               <div>
-                <strong>Location</strong>
-                <p>York Village, Toronto, ON<br />Near York University</p>
+                <strong>York Village</strong>
+                <p>Toronto, ON · Near York University</p>
               </div>
             </div>
-            <div class="contact-item">
-              <div class="contact-icon">📅</div>
+            <div class="glass-card contact__info-item" data-animate="fade-up" data-delay="260">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <div>
                 <strong>Viewings</strong>
-                <p>By appointment — contact us to schedule</p>
+                <p>By appointment — contact us</p>
               </div>
             </div>
-            <div class="contact-item">
-              <div class="contact-icon">⚡</div>
+            <div class="glass-card contact__info-item" data-animate="fade-up" data-delay="320">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               <div>
-                <strong>Response Time</strong>
-                <p>We aim to reply within 24 hours</p>
+                <strong>Fast Response</strong>
+                <p>We reply within 24 hours</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="contact-form-wrap">
-          <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">Full Name *</label>
-                <input type="text" id="name" name="name" placeholder="Your full name" required />
+        <div class="contact__right" data-animate="fade-up" data-delay="200">
+          <div class="contact__form-wrap">
+            <div class="contact__form-glow"></div>
+            <form class="contact__form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name *</label>
+                  <input type="text" id="name" name="name" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" placeholder="you@email.com" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone">Phone / WeChat</label>
+                  <input type="text" id="phone" name="phone" placeholder="Phone or WeChat ID" />
+                </div>
+                <div class="form-group">
+                  <label for="movein">Move-in Date</label>
+                  <input type="month" id="movein" name="movein" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="roomtype">Room Type</label>
+                  <select id="roomtype" name="roomtype">
+                    <option value="">Select room type</option>
+                    <option value="master">Master Room (Ensuite) – from $1,100</option>
+                    <option value="private-bath">Private Bath Room – from $950</option>
+                    <option value="shared-bath">Shared Bath Room – from $800</option>
+                    <option value="any">Show Me Everything</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="budget">Budget (CAD)</label>
+                  <select id="budget" name="budget">
+                    <option value="">Select budget</option>
+                    <option value="800-900">$800 – $900</option>
+                    <option value="900-1000">$900 – $1,000</option>
+                    <option value="1000-1100">$1,000 – $1,100</option>
+                    <option value="1100-1300">$1,100 – $1,300</option>
+                    <option value="flexible">Flexible</option>
+                  </select>
+                </div>
               </div>
               <div class="form-group">
-                <label for="email">Email Address *</label>
-                <input type="email" id="email" name="email" placeholder="your@email.com" required />
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="3" placeholder="Questions, requirements, or anything you'd like us to know..."></textarea>
               </div>
+              <input type="text" name="_gotcha" style="display:none" />
+              <button type="submit" class="btn btn--glow btn--block" id="submitBtn">
+                <span>Send Inquiry</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <p class="form-note">* Required. We never share your information.</p>
+            </form>
+            <div class="form-success" id="formSuccess">
+              <div class="form-success__icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="16 9 10.5 14.5 8 12"/></svg>
+              </div>
+              <h3>Inquiry Sent!</h3>
+              <p>We'll get back to you within 24 hours to discuss rooms and schedule a viewing.</p>
+              <a href="#rooms" class="btn btn--glass">Browse Rooms</a>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="phone">Phone / WeChat</label>
-                <input type="text" id="phone" name="phone" placeholder="Phone or WeChat ID" />
-              </div>
-              <div class="form-group">
-                <label for="movein">Expected Move-in Date</label>
-                <input type="month" id="movein" name="movein" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="roomtype">Room Type Interested In</label>
-                <select id="roomtype" name="roomtype">
-                  <option value="">-- Select a room type --</option>
-                  <option value="master-private-bath">Master Room (Private Ensuite) – from $1,100</option>
-                  <option value="partition-private-bath">Partitioned Room (Private Bath) – from $950</option>
-                  <option value="partition-shared-bath">Partitioned Room (Shared Bath) – from $800</option>
-                  <option value="any">No Preference / Show Me All Options</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="budget">Monthly Budget (CAD)</label>
-                <select id="budget" name="budget">
-                  <option value="">-- Select budget range --</option>
-                  <option value="800-900">$800 – $900</option>
-                  <option value="900-1000">$900 – $1,000</option>
-                  <option value="1000-1100">$1,000 – $1,100</option>
-                  <option value="1100-1300">$1,100 – $1,300</option>
-                  <option value="flexible">Flexible</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="message">Additional Message</label>
-              <textarea id="message" name="message" rows="4" placeholder="Any questions or specific requirements? (e.g. lease length, move-in flexibility, etc.)"></textarea>
-            </div>
-
-            <!-- Spam honeypot hidden field -->
-            <input type="text" name="_gotcha" style="display:none" />
-
-            <button type="submit" class="btn btn-primary btn-lg btn-full" id="submitBtn">
-              Send Inquiry
-            </button>
-            <p class="form-note">* Required fields. We respect your privacy and will never share your information.</p>
-          </form>
-
-          <!-- Success message (hidden by default) -->
-          <div class="form-success" id="formSuccess" style="display:none">
-            <div class="success-icon">✅</div>
-            <h3>Thank you for your inquiry!</h3>
-            <p>We've received your message and will contact you within 24 hours to discuss available rooms and schedule a viewing.</p>
-            <a href="#rooms" class="btn btn-outline">Browse Rooms Again</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== FOOTER ===================== -->
+  <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="logo-goose">🪿</span>
-        <span class="logo-text">GooseRent</span>
-        <p>Affordable student housing near York University.</p>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <div class="nav__logo-icon">G</div>
+        <span>GooseRent</span>
       </div>
-      <div class="footer-links">
+      <div class="footer__links">
         <a href="#about">About</a>
         <a href="#rooms">Rooms</a>
-        <a href="#tours">Video Tours</a>
+        <a href="#tours">Tours</a>
         <a href="#contact">Contact</a>
       </div>
-      <div class="footer-bottom">
-        <p>© 2025 GooseRent. All rights reserved. · York Village, Toronto, ON, Canada</p>
-      </div>
+      <p class="footer__copy">&copy; 2025 GooseRent &middot; York Village, Toronto, ON, Canada</p>
     </div>
   </footer>
 
